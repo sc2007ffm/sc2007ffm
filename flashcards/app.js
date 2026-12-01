@@ -165,10 +165,15 @@
         var a = e.target.dataset.a;
         if (a === 'study') openStudy(d);
         else if (a === 'edit') openEditor(d);
-        else if (a === 'del' && confirm('Delete "' + d.name + '"?')) {
-          decks = decks.filter(function (x) { return x !== d; });
-          save();
-          renderDeckList();
+        else if (a === 'del') {
+          if (e.target.dataset.armed) {
+            decks = decks.filter(function (x) { return x !== d; });
+            save();
+            renderDeckList();
+          } else {
+            e.target.dataset.armed = '1';
+            e.target.textContent = 'Click again to delete';
+          }
         }
       });
       el.appendChild(row);
