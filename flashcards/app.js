@@ -369,8 +369,8 @@
     var reverse = $('opt-reverse').checked;
     $('progress-text').textContent = 'Card ' + (study.index + 1) + ' of ' + study.total;
     $('card-topic').textContent = card.topic;
-    $('card-front').textContent = (reverse ? card.a : card.q) || '(empty)';
-    $('card-back').textContent = (reverse ? card.q : card.a) || '(no answer — add one in Edit cards)';
+    $('card-front').textContent = "bolo jaan : "+(reverse ? card.a : card.q) || '(empty)';
+    $('card-back').textContent = "yeh raha sahi jawab : " + (reverse ? card.q : card.a) || '(no answer — add one in Edit cards)';
   }
 
   function flip() { $('flashcard').classList.toggle('flipped'); }
