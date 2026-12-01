@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF Flashcards</title>
+  <meta name="description" content="Upload a PDF with topics and questions and turn it into flashcards to study with.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand" data-go="home" aria-label="Go to home">
+      <span class="logo" aria-hidden="true">▤</span> PDF Flashcards
+    </button>
+  </header>
+
+  <main>
+    <!-- HOME -------------------------------------------------------------->
+    <section id="view-home" class="view">
+      <h1>Turn your PDF into flashcards</h1>
+      <p class="lead">Upload a document with topics and questions. The page reads it, finds the questions and answers, and builds a deck you can study. Your PDF stays on your device and is not uploaded anywhere.</p>
+
+      <label id="dropzone" class="dropzone" tabindex="0">
+        <input id="file-input" type="file" accept="application/pdf,.pdf,.txt" hidden>
+        <span class="dz-icon" aria-hidden="true">⇪</span>
+        <strong>Drop a PDF here or click to choose one</strong>
+        <span class="muted">Text-based PDFs work best. Scanned images can't be read.</span>
+      </label>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+
+      <details class="paste">
+        <summary>Or paste text instead</summary>
+        <textarea id="paste-text" rows="8" placeholder="Topic: Cells&#10;Q: What is the powerhouse of the cell?&#10;A: The mitochondria."></textarea>
+        <button id="paste-btn" class="btn">Create flashcards from text</button>
+      </details>
+
+      <details class="help">
+        <summary>Which formats are recognised?</summary>
+        <ul>
+          <li><b>Topics:</b> <code>Topic 1: Cells</code>, <code>Chapter 2 – Genetics</code>, <code># Heading</code>, ALL CAPS lines, or headings in a larger font</li>
+          <li><b>Questions:</b> <code>Q: …</code>, <code>Question 3: …</code>, <code>1. What is …?</code>, or any line ending in <code>?</code></li>
+          <li><b>Answers:</b> <code>A: …</code>, <code>Answer: …</code>, or the text that follows a question</li>
+          <li><b>Glossaries:</b> <code>Term: definition</code> or <code>Term – definition</code></li>
+          <li><b>Multiple choice:</b> options like <code>a) …</code> stay on the front of the card</li>
+        </ul>
+        <p class="muted">You can edit, add or delete cards before you study.</p>
+      </details>
+
+      <h2>Your decks</h2>
+      <div id="deck-list" class="deck-list"></div>
+      <div class="row">
+        <label class="btn ghost">Import deck (.json)<input id="import-input" type="file" accept=".json,application/json" hidden></label>
+      </div>
+    </section>
+
+    <!-- REVIEW / EDIT ------------------------------------------------------>
+    <section id="view-edit" class="view" hidden>
+      <div class="edit-head">
+        <input id="deck-name" class="deck-name" aria-label="Deck name">
+        <div class="row">
+          <button id="add-card" class="btn ghost">+ Add card</button>
+          <button id="export-deck" class="btn ghost">Export</button>
+          <button id="study-from-edit" class="btn primary">Study</button>
+        </div>
+      </div>
+      <p id="edit-summary" class="muted"></p>
+      <div id="card-editor"></div>
+    </section>
+
+    <!-- STUDY -------------------------------------------------------------->
+    <section id="view-study" class="view" hidden>
+      <div class="study-head">
+        <h2 id="study-title"></h2>
+        <button id="edit-from-study" class="btn ghost">Edit cards</button>
+      </div>
+      <div id="topic-filter" class="chips" aria-label="Topics to study"></div>
+      <div class="row options">
+        <label><input type="checkbox" id="opt-shuffle" checked> Shuffle</label>
+        <label><input type="checkbox" id="opt-unknown"> Only cards I don't know yet</label>
+        <label><input type="checkbox" id="opt-reverse"> Show answer first</label>
+        <button id="restart" class="btn ghost small">Restart</button>
+      </div>
+
+      <div class="progress"><div id="progress-bar"></div></div>
+      <p id="progress-text" class="muted center"></p>
+
+      <div id="card-stage">
+        <button id="flashcard" class="flashcard" aria-live="polite">
+          <div class="face front"><span class="tag" id="card-topic"></span><div id="card-front" class="card-text"></div><span class="hint">Click or press Space to flip</span></div>
+          <div class="face back"><span class="tag">Answer</span><div id="card-back" class="card-text"></div></div>
+        </button>
+        <div class="row center grade">
+          <button id="btn-again" class="btn again">✗ Still learning <kbd>1</kbd></button>
+          <button id="btn-know" class="btn know">✓ I knew it <kbd>2</kbd></button>
+        </div>
+      </div>
+
+      <div id="done" class="done" hidden>
+        <h3>Round complete 🎉</h3>
+        <p id="done-text"></p>
+        <div class="row center">
+          <button id="again-missed" class="btn primary">Practise missed cards</button>
+          <button id="again-all" class="btn ghost">Start over</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="parser.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
